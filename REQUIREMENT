@@ -1,0 +1,63 @@
+# Neovim config: requirements
+
+## Minimum version
+
+**Neovim 0.12 or newer.**
+
+Treesitter sets this minimum: the current `main` branch of nvim-treesitter needs Neovim 0.12. Everything else in the config works on 0.10 or newer.
+
+Check your version with:
+
+```sh
+nvim --version
+```
+
+## Required
+
+| Dependency | Why |
+|---|---|
+| `git` | Downloads lazy.nvim and the plugins |
+| `tree-sitter-cli` | Builds the Treesitter parsers |
+| A C compiler (`gcc` or `clang`) | Compiles the Treesitter parsers |
+| `curl` and `tar` | Download parser sources (usually already installed) |
+
+## Optional
+
+| Dependency | What it's for | Without it |
+|---|---|---|
+| `ripgrep` (`rg`) | Global search (`Space f`) and word search (`Space w`), also makes `Ctrl+P` faster | Global search doesn't work |
+| `fd` | Faster `Ctrl+P`, and it skips files listed in `.gitignore` | Telescope uses `rg` or `find` instead |
+| `wl-clipboard` (Wayland) or `xclip`/`xsel` (X11) | Copy and paste with the system clipboard on Linux | Yank and paste stay inside Neovim (macOS and Windows already work) |
+| A true-color terminal (kitty, WezTerm, Ghostty, Alacritty, ...) | Correct Monokai colors | Colors look wrong |
+
+## Install examples
+
+**Arch**
+
+```sh
+sudo pacman -S neovim git tree-sitter-cli gcc curl tar ripgrep fd wl-clipboard
+```
+
+**Debian / Ubuntu**
+
+The `apt` packages may be too old for Neovim 0.12 or `tree-sitter-cli`. If so, install those two from their official releases.
+
+```sh
+sudo apt install git gcc curl tar ripgrep fd-find xclip
+```
+
+**macOS (Homebrew)**
+
+```sh
+brew install neovim git tree-sitter-cli ripgrep fd
+```
+
+## Check everything
+
+Open Neovim and run:
+
+```vim
+:checkhealth
+```
+
+It lists anything that's missing or misconfigured.
