@@ -18,6 +18,9 @@ o.undofile = true             -- undo history survives restarts
 o.scrolloff = 5
 o.signcolumn = "yes"
 
+-- making <leader>w close current working buffer and place you on the active dir
+vim.keymap.set('n', '<leader>w', ':e %:p:h | bd #<CR>', { silent = true, desc = 'Close buffer and open parent dir' })
+
 -- Plugin manager (installs itself on first launch)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
